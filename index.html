@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Um Mistério para Gabrielle...</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 35px 25px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      max-width: 480px;
+      width: 90%;
+      margin: 20px;
+      position: relative;
+      transition: all 0.5s ease;
+    }
+    h1 {
+      color: #e94560;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+    p {
+      color: #dcdde1;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    
+    /* Estilos do Enigma */
+    .cipher-box {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 15px;
+      border-radius: 10px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.1rem;
+      color: #4ecca3;
+      letter-spacing: 2px;
+      word-break: break-all;
+      margin-bottom: 20px;
+      border: 1px dashed #4ecca3;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 25px;
+      border: 2px solid #e94560;
+      background: rgba(255,255,255,0.9);
+      color: #333;
+      font-size: 1rem;
+      text-align: center;
+      font-weight: bold;
+      outline: none;
+      margin-bottom: 15px;
+    }
+    .hints-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    details {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    summary {
+      font-weight: bold;
+      color: #e94560;
+    }
+    details p {
+      margin-top: 8px;
+      margin-bottom: 0;
+      font-size: 0.85rem;
+      color: #f5f6fa;
+    }
+
+    /* Botões */
+    button {
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-main {
+      background-color: #e94560;
+      color: white;
+    }
+    .btn-main:hover {
+      background-color: #ff6b81;
+      transform: scale(1.05);
+    }
+    #btn-sim {
+      background-color: #2a9d8f;
+      color: white;
+    }
+    #btn-sim:hover {
+      background-color: #218376;
+      transform: scale(1.05);
+    }
+    #btn-nao {
+      background-color: #e63946;
+      color: white;
+      position: absolute;
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      align-items: center;
+      min-height: 60px;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    /* Animação dos Corações */
+    .coracao {
+      position: fixed;
+      top: -10px;
+      color: #e94560;
+      font-size: 20px;
+      user-select: none;
+      pointer-events: none;
+      animation: cair linear infinite;
+    }
+    @keyframes cair {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FASE 1: O ENIGMA -->
+  <div class="card" id="card-enigma">
+    <h1>🔍 Um Segredo Criptografado</h1>
+    <p>Para ler a mensagem secreta, você precisa descobrir a chave que abre este código.</p>
+
+    <div class="cipher-box" id="texto-cifrado">...</div>
+
+    <!-- DICAS MULTILÍNGUES -->
+    <div class="hints-container">
+      <details>
+        <summary>🇫🇷 Indice en Français</summary>
+        <p><em>"La clé est le nom de la personne qui fait battre mon cœur le plus fort."</em><br>(A chave é o nome da pessoa que faz meu coração bater mais forte.)</p>
+      </details>
+      <details>
+        <summary>🇰🇷 한국어 힌트 (Dica em Coreano)</summary>
+        <p><em>"열쇠는 당신의 이름입니다. 당신의 이름에 있는 글자 수가 비밀을 풉니다."</em><br>(A chave é o seu nome. A quantidade de letras do seu nome abre o segredo.)</p>
+      </details>
+      <details>
+        <summary>🇮🇹 Indizio in Italiano</summary>
+        <p><em>"Digita il tuo nome qui sotto per sbloccare la verità."</em><br>(Digite seu nome abaixo para desbloquear a verdade.)</p>
+      </details>
+    </div>
+
+    <input type="text" id="campo-chave" placeholder="Digite a chave secreta aqui..." autocomplete="off">
+    <button class="btn-main" id="btn-desvendar">Desvendar Segredo</button>
+  </div>
+
+  <!-- FASE 2: MENSAGEM DESVELADA -->
+  <div class="card oculto" id="card-revelado">
+    <h1>✨ Você Conseguiu!</h1>
+    <p id="mensagem-descriptografada" style="font-size: 1.1rem; color: #ffda79; font-weight: 500;"></p>
+    <button class="btn-main" id="btn-avancar">Avançar ❤️</button>
+  </div>
+
+  <!-- FASE 3: O PEDIDO FINAL -->
+  <div class="card oculto" id="card-pedido">
+    <h1>Gabrielle... ❤️</h1>
+    <p>Agora que você desvendou todos os segredos, só resta uma última pergunta...</p>
+    <h2 style="color: #ffda79; margin-bottom: 25px; font-size: 1.5rem;">Quer namorar comigo?</h2>
+    
+    <div class="buttons">
+      <button id="btn-sim">SIM!</button>
+      <button id="btn-nao">Não</button>
+    </div>
+  </div>
+
+  <!-- FASE 4: SUCESSO -->
+  <div class="card oculto" id="card-sucesso">
+    <h1>Eu sabia! 🥰🎉</h1>
+    <p>Você me faz a pessoa mais feliz do mundo! Prometo te fazer sorrir todos os dias. Te amo!</p>
+  </div>
+
+  <script>
+    // =========================================================
+    // ⚙️ CONFIGURAÇÕES PERSONALIZADAS:
+    // =========================================================
+    const NOME_DELA = "GABRIELLE"; 
+    
+    // A mensagem revelada após acertar a senha:
+    const MENSAGEM_REVELADA = "Se você chegou até aqui, é porque decifrou o meu código... mas a verdade é que você já tinha decifrado o meu coração há muito tempo!";
+    // =========================================================
+
+    // Cálculo da Chave da Cifra (9 letras)
+    const CHAVE_NUMERICA = NOME_DELA.replace(/\s+/g, '').length;
+
+    // Função da Cifra de César
+    function cifrarCesar(texto, shift) {
+      return texto.split('').map(char => {
+        const code = char.charCodeAt(0);
+        if (code >= 65 && code <= 90) {
+          return String.fromCharCode(((code - 65 + shift) % 26) + 65);
+        }
+        if (code >= 97 && code <= 122) {
+          return String.fromCharCode(((code - 97 + shift) % 26) + 97);
+        }
+        return char;
+      }).join('');
+    }
+
+    // Exibe a mensagem cifrada na tela inicial
+    const textoCifradoElem = document.getElementById('texto-cifrado');
+    textoCifradoElem.innerText = cifrarCesar(MENSAGEM_REVELADA, CHAVE_NUMERICA);
+
+    // LÓGICA DAS TELAS
+    const inputChave = document.getElementById('campo-chave');
+    const btnDesvendar = document.getElementById('btn-desvendar');
+    const btnAvancar = document.getElementById('btn-avancar');
+    
+    const cardEnigma = document.getElementById('card-enigma');
+    const cardRevelado = document.getElementById('card-revelado');
+    const cardPedido = document.getElementById('card-pedido');
+    const cardSucesso = document.getElementById('card-sucesso');
+
+    // Validação da Senha
+    btnDesvendar.addEventListener('click', () => {
+      // Normaliza o texto digitado removendo acentos e espaços extras
+      const respostaUsuario = inputChave.value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+      const nomeLimpo = NOME_DELA.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+
+      if (respostaUsuario === nomeLimpo) {
+        document.getElementById('mensagem-descriptografada').innerText = `"${MENSAGEM_REVELADA}"`;
+        cardEnigma.classList.add('oculto');
+        cardRevelado.classList.remove('oculto');
+      } else {
+        alert('❌ Chave incorreta! Leia as dicas com atenção...');
+        inputChave.value = '';
+        inputChave.focus();
+      }
+    });
+
+    // Permitir dar Enter no campo de texto
+    inputChave.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        btnDesvendar.click();
+      }
+    });
+
+    // Avançar para a tela do pedido
+    btnAvancar.addEventListener('click', () => {
+      cardRevelado.classList.add('oculto');
+      cardPedido.classList.remove('oculto');
+    });
+
+    // BOTÃO NÃO FUJÃO
+    const btnNao = document.getElementById('btn-nao');
+    function moverBotaoNao() {
+      const padding = 50;
+      const xMax = window.innerWidth - btnNao.offsetWidth - padding;
+      const yMax = window.innerHeight - btnNao.offsetHeight - padding;
+
+      const xRandom = Math.max(padding, Math.floor(Math.random() * xMax));
+      const yRandom = Math.max(padding, Math.floor(Math.random() * yMax));
+
+      btnNao.style.position = 'fixed';
+      btnNao.style.left = `${xRandom}px`;
+      btnNao.style.top = `${yRandom}px`;
+    }
+
+    btnNao.addEventListener('mouseover', moverBotaoNao);
+    btnNao.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moverBotaoNao();
+    });
+
+    // CLIQUE NO SIM
+    const btnSim = document.getElementById('btn-sim');
+    btnSim.addEventListener('click', () => {
+      cardPedido.classList.add('oculto');
+      cardSucesso.classList.remove('oculto');
+      btnNao.style.display = 'none';
+      soltarCoracoes();
+    });
+
+    // Chuva de Corações
+    function soltarCoracoes() {
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => {
+          const coracao = document.createElement('div');
+          coracao.classList.add('coracao');
+          coracao.innerHTML = '❤️';
+          coracao.style.left = Math.random() * 100 + 'vw';
+          coracao.style.animationDuration = Math.random() * 2 + 3 + 's';
+          coracao.style.fontSize = Math.random() * 15 + 15 + 'px';
+          document.body.appendChild(coracao);
+
+          setTimeout(() => { coracao.remove(); }, 5000);
+        }, i * 80);
+      }
+    }
+  </script>
+</body>
+</html>
